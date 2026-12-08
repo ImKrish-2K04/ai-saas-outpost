@@ -53,6 +53,7 @@ html,
 body {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  scroll-behavior: smooth;
 }
 
 html::-webkit-scrollbar,
@@ -104,7 +105,7 @@ body::-webkit-scrollbar {
   }
 
   body {
-    @apply bg-background text-foreground relative;
+    @apply relative bg-background text-foreground;
   }
 
   html {
@@ -174,7 +175,7 @@ body::-webkit-scrollbar {
 
 /* Topographic contours (public/textures/topo.svg): Outpost's background identity, a nod to
    mapping unknown territory. Opt-in per section, never over the doc or canvas editors.
-   The SVG is used as a mask over a color gradient, so lines glow amber at the center and cool to grey
+   The SVG is used as a mask over a color gradient, so lines glow at the center and cool to grey
    at the edges; a second mask layer fades the whole map out softly. */
 @utility topo-bg {
   position: relative;
@@ -205,8 +206,6 @@ body::-webkit-scrollbar {
   }
 }
 
-/* Registration marks: small amber corner ticks just outside an element, like the crop marks on a
-   printed map sheet. Put it on a wrapper, since an overflow-hidden element would clip them. */
 @utility survey-frame {
   position: relative;
 
@@ -230,9 +229,6 @@ body::-webkit-scrollbar {
   }
 }
 
-/* Scroll-linked tilt: starts leaning back from the top, shifted up to close the gap the tilt
-   opens above it, and settles flat into its normal position over the first 500px of scroll. Pure CSS (scroll-driven animations); browsers without support, and anyone who
-   prefers reduced motion, just see it flat. */
 @keyframes scroll-tilt {
   from {
     transform: perspective(1400px) translateY(-70px) rotateX(22deg) scale(0.96);
@@ -245,10 +241,8 @@ body::-webkit-scrollbar {
 
 @utility scroll-tilt {
   @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: scroll-tilt linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 500px;
-    }
+    animation: scroll-tilt linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 500px;
   }
 }

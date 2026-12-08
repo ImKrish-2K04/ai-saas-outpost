@@ -16,7 +16,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
   return (
     <>
       <SiteHeader />
-      <div className="flex flex-1 flex-col pt-18">{children}</div>
+      <div className="flex flex-col flex-1 pt-20">{children}</div>
     </>
   );
 };

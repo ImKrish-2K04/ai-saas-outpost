@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AppShell } from "@/components/app-shell";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/ui/themes";
+import SmoothScroll from "@/components/smooth-scroll";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${bricolageGrotesque.variable} ${archivo.variable} ${roboto.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex flex-col min-h-full">
         <ClerkProvider
           appearance={{
             theme: dark,
@@ -47,7 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         >
           <TooltipProvider>
-            <AppShell>{children}</AppShell>
+            <AppShell>
+              <SmoothScroll>{children}</SmoothScroll>
+            </AppShell>
             <Toaster richColors />
           </TooltipProvider>
         </ClerkProvider>
